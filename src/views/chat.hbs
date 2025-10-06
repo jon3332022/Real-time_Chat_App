@@ -1,0 +1,66 @@
+<div class="chat-container">
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="user-profile">
+        <div class="user-avatar">
+          {{#if user.avatar}}
+            <img src="{{user.avatar}}" alt="{{user.username}}">
+          {{else}}
+            <div class="avatar-placeholder">{{user.username}}</div>
+          {{/if}}
+        </div>
+        <div class="user-info">
+          <h3>{{user.username}}</h3>
+          <span class="user-status online">Online</span>
+        </div>
+      </div>
+      <button class="btn-icon" id="logout-btn" title="Logout">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="search-bar">
+      <input 
+        type="text" 
+        id="search-users" 
+        placeholder="Search users or start new chat..." 
+        autocomplete="off"
+      >
+      <div id="search-results" class="search-results" style="display: none;"></div>
+    </div>
+
+    <div class="chat-list" id="chat-list">
+      <div class="loading">Loading chats...</div>
+    </div>
+  </div>
+
+  <div class="main-chat">
+    <div class="empty-state" id="empty-state">
+      <div class="empty-state-content">
+        <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <h2>Welcome to ChatApp</h2>
+        <p>Select a chat from the sidebar or search for users to start messaging</p>
+      </div>
+    </div>
+
+    <div class="chat-window" id="chat-window" style="display: none;">
+      {{> chatHeader}}
+      {{> messageArea}}
+      {{> messageInput}}
+    </div>
+  </div>
+</div>
+
+{{> videoCallModal}}
+
+<script>
+  window.currentUser = {{{json user}}};
+</script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/socket.js"></script>
+<script src="/js/webrtc.js"></script>
+<script src="/js/chat.js"></script>
